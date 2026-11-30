@@ -1,12 +1,12 @@
 // Video de bienvenida (ventana emergente de la portada).
 //
 // Cuando el video esté listo:
-//   1. Guárdalo como public/videos/bienvenida-chia.mp4
+//   1. Guárdalo como public/videos/bienvenida-web.mp4
 //   2. Cambia videoListo a true.
 // Mientras sea false, la ventana no aparece y el botón "Ver la bienvenida" no se muestra.
 export const bienvenida = {
   videoListo: true,
-  video: "/videos/bienvenida-chia.mp4",
+  video: "/videos/bienvenida-web.mp4",
   // Subtítulos en español (se editan con cualquier editor de texto)
   subtitulos: "/videos/bienvenida-chia.vtt",
   // Imagen que se ve antes de darle play
