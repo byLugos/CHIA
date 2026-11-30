@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { goatcounter } from "@/lib/contador";
 import RegistroPWA from "@/components/pwa/RegistroPWA";
 import AvisoSinConexion from "@/components/pwa/AvisoSinConexion";
+import BienvenidaVideo from "@/components/bienvenida/BienvenidaVideo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -59,6 +60,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* PWA: instalación y uso sin conexión */}
         <RegistroPWA />
         <AvisoSinConexion />
+
+        {/* Video de bienvenida (src/data/bienvenida.ts) */}
+        <BienvenidaVideo />
 
         {/* Contador de visitas (solo si hay código en src/lib/contador.ts) */}
         {goatcounter && (

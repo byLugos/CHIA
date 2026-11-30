@@ -1,10 +1,12 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Cofre from "@/components/tesoros/Cofre";
 import IconoTesoroSVG from "@/components/tesoros/IconosTesoros";
 import { tesoros, textosTesoros as t } from "@/data/tesoros";
+import { EVENTO_ABRIR_COFRE } from "@/data/bienvenida";
+import BotonVerBienvenida from "@/components/bienvenida/BotonVerBienvenida";
 
 // «Los tesoros de CHIA»: portada interactiva.
 // Escena 1: cofre cerrado + bienvenida + botón.
@@ -37,6 +39,18 @@ export default function TesorosChia() {
   const [abiertoAhora, setAbiertoAhora] = useState(false);
   const abierto = abiertoAhora || yaAbierto;
   const estado = abierto ? "abierta" : "cerrada";
+
+  // Al cerrar o terminar el video de bienvenida, la caja se abre sola
+  useEffect(() => {
+    const alPedirApertura = () => {
+      setAbiertoAhora(true);
+      try {
+        sessionStorage.setItem(CLAVE, "1");
+      } catch {}
+    };
+    window.addEventListener(EVENTO_ABRIR_COFRE, alPedirApertura);
+    return () => window.removeEventListener(EVENTO_ABRIR_COFRE, alPedirApertura);
+  }, []);
 
   function abrir() {
     setAbiertoAhora(true);
@@ -161,6 +175,8 @@ export default function TesorosChia() {
             </p>
           )}
         </div>
+
+        <BotonVerBienvenida className="mt-6" />
       </div>
     </section>
   );

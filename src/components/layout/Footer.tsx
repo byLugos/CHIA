@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ContadorVisitas from "@/components/layout/ContadorVisitas";
+import BotonVerBienvenida from "@/components/bienvenida/BotonVerBienvenida";
 import { enlaceCorreo, sitio } from "@/data/sitio";
 import { asset } from "@/lib/rutas";
 
@@ -45,6 +46,7 @@ export default function Footer() {
               <Link href="/sobre-chia#compartir" className="text-ink-soft hover:text-brand">
                 Compartir CHIA (QR)
               </Link>
+              <BotonVerBienvenida className="text-ink-soft no-underline hover:text-brand" />
             </div>
           </div>
         </div>
